@@ -79,8 +79,6 @@ workspace "Alivia" "Diagrama C4 del Sistema Alivia" {
 
    embebidoActuadores = container "Aplicación Embebida para Actuadores" "Firmware que recibe la acción a ejecutar desde el edge y controla el hardware físico (abrir la puerta, encender la luz, etc.)" "C++"
 
-   nginx = container "Balanceador de Carga" "Contenedor que distribuye las peticiones entrantes hacia la API" "NGINX"
-
    webServer = container "Servidor Web" "Servidor web que entrega los recursos estáticos y las dependencias de la aplicación web de usuarios" "WebApplication" "WebApplication"
 
    sqlite = container "Base de Datos Lócal Móvil" "Base de datos local para las aplicaciones móviles de Android e iOS" "SQLite" "Database"
@@ -135,8 +133,8 @@ workspace "Alivia" "Diagrama C4 del Sistema Alivia" {
        //-------- Relaciones de Business Management --------//
        businessManagement -> facade "Transmite peticiones y recibe respuestas"
        
-       //-------- Relaciones de Mobile Facade --------//
-       facade -> nginx "Consume los endpoints" "HTTPS/JSON"
+       //-------- Relaciones de Facade --------//
+       facade -> api "Consume los endpoints" "HTTPS/JSON"
    }
 
    frontendUsuarios = container "Aplicación Web de Usuarios" "Página web para los familiares o cuidadores" "React.js, Typescript" "Web" {
@@ -186,8 +184,8 @@ workspace "Alivia" "Diagrama C4 del Sistema Alivia" {
        //-------- Relaciones de Suscripciones --------//
        suscripciones -> facade "Transmite peticiones y recibe respuestas"
        
-       //-------- Relaciones de Mobile Facade --------//
-       facade -> nginx "Consume los endpoints" "HTTPS/JSON"
+       //-------- Relaciones de Facade --------//
+       facade -> api "Consume los endpoints" "HTTPS/JSON"
    }
 
    mobile = container "Aplicación Móvil Nativa" "Aplicación nativa para smartphone y iPhone" "Swift (iOS) / Kotlin (Android)" "Mobile" {
@@ -244,7 +242,7 @@ workspace "Alivia" "Diagrama C4 del Sistema Alivia" {
        sincronizacion -> facade "Transmite información local"
        
        //-------- Relaciones de Mobile Facade --------//
-       facade -> nginx "Consume los endpoints" "HTTPS/JSON"
+       facade -> api "Consume los endpoints" "HTTPS/JSON"
    }
 
    group "Fog Layer (Infraestructura Local / LAN)" {
@@ -277,8 +275,6 @@ workspace "Alivia" "Diagrama C4 del Sistema Alivia" {
    api -> postgress "Lee y guarda los datos del negocio" "SQL"
 
    // ---------- Clientes / gateway ----------
-   nginx -> api "Redirige las peticiones" "HTTP"
-
    landing -> webServer "Solicita los recursos estáticos" "HTTPS"
    webServer -> frontendUsuarios "Entrega la aplicación web" "HTTPS"
    webServerEmpresa -> frontendPersonal "Entrega la aplicación web para el personal" "HTTPS"
