@@ -3538,6 +3538,133 @@ A continuación, se presenta la tabla con los commits relacionados con testing r
 
 #### 7.2.2.5. Execution Evidence for Sprint Review.
 
+Para este sprint se completaron todos los productos (portales de usuario y administrativo ) y se realizó su despliegué correspondiente.
+
+**Portal del usuario**
+
+Vista de login:
+
+![login](https://imgur.com/iDgNhKC.jpeg)
+
+Vista de home:
+
+![home](https://imgur.com/NwFQfMJ.jpeg)
+
+Vista de perfil de persona asistida:
+
+![assisted person](https://imgur.com/NwFQfMJ.jpeg)
+
+Vista de red de cuidado:
+
+![care network](https://imgur.com/k93Z2cB.jpeg)
+
+Vista de actividades:
+
+![activities](https://imgur.com/WKKB1nv.jpeg)
+
+Vista de turnos:
+
+![shifts](https://imgur.com/qGf9EUr.jpeg)
+
+Vista de ubicacion del hogar:
+
+![house](https://imgur.com/SkdVsce.jpeg)
+
+Vista de suscripciones:
+
+![subscription](https://imgur.com/Fe6S7aH.jpeg)
+
+Vista de incidentes:
+
+![incidents](https://imgur.com/IeyYjuj.jpeg)
+
+Vista de métricas:
+
+![metrics](https://imgur.com/X55ZOk0.jpeg)
+
+Vista de perfil de cuidador:
+
+![profile](https://imgur.com/5CNUfFR.jpeg)
+
+**Portal del técnico**
+
+Vista de ordenes técnicas:
+
+![mis ordenes](https://imgur.com/UjtQlZp.png)
+
+Vista de calendario:
+
+![calendario](https://imgur.com/GIitFnv.png)
+
+Hogares asignados:
+
+![hogares](https://imgur.com/00Dzddw.png)
+
+**Portal de gestor de suscripciones**
+
+Vista de planes:
+
+![planes](https://imgur.com/rRIWEQX.png)
+
+Vista de contrataciones:
+
+![contrataciones](https://imgur.com/HwSMkJP.png)
+
+Vista de suscripciones:
+
+![suscripciones](https://imgur.com/vVfZ4p9.png)
+
+**Portal administrativo**
+
+Vista de inicio:
+
+![admin inicio](https://imgur.com/00VCxEa.png)
+
+Vista de empleados:
+
+![empleados](https://imgur.com/yLYBcWi.png)
+
+Vista de horarios laborales:
+
+![horarios laborales](https://imgur.com/7xmz2Xp.png)
+
+Vista de ordenes técnicas:
+
+![admin ordenes](https://imgur.com/P99SPW3.png)
+
+
+**Vista de cuidador (móvil)**
+
+Vista de inicio:
+
+![movil inicio](https://imgur.com/1TJgj8s.png)
+
+Vista de actividades:
+
+![actividades movil](https://imgur.com/Jfz1tjT.png)
+
+Vista de historial:
+
+![historial](https://imgur.com/n1Dn7TB.png)
+
+Vista de perfil:
+
+![perfil movil](https://imgur.com/ZOhFA7p.png)
+
+**Vista de técnico (movil)**
+
+Vista de inicio:
+
+![inicio tecnico movil](https://imgur.com/RD6AW55.png)
+
+Vista de órdenes:
+
+![vista ordenes](https://imgur.com/5mXhafF.png)
+
+Vista de horario:
+
+![vista de horario](https://imgur.com/NcIPQkl.png)
+
 #### 7.2.2.6. Services Documentation Evidence for Sprint Review.
 
 Para este sprint se documentaron alrededor de 213 endpoints, los cuales fueron probados y validados antes de pasar al ambiente de producción.
