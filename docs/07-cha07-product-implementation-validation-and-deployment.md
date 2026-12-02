@@ -176,8 +176,8 @@ El control de versiones del código fuente de los productos de software para el 
 | Servicios Web - REST API            | https://github.com/resolum/alivia-web-services           |
 | Servicios en el borde - Controlador | https://github.com/resolum/alivia-control-edge-service   |
 | Servicios en el borde - Actuadores  | https://github.com/resolum/alivia-actuators-edge-service |
-| Aplicación embebida - Controlador   | https://github.com/resolum/embebido                      |
-| Aplicación embebida - Actuadores    |                                                          |
+| Aplicación embebida - Controlador   | https://github.com/resolum/embebido-dispositivo          |
+| Aplicación embebida - Actuadores    | https://github.com/resolum/embebido-actuador             |
 
 **Aplicación de Git Flow**
 
