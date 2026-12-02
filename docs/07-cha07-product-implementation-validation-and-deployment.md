@@ -4096,6 +4096,157 @@ Los pasos seguidos para esta distribución fueron los siguientes:
 
 ### 7.3.3. Evaluación según heurísticas
 
+Esta sección contiene el proceso de evaluación de las sesiones de validación basado en heurísticas, considerando heurísticas de usabilidad, arquitectura de información e inclusive design de la experiencia propuesta para Alivia.
+
+**UX Heuristics & Principles Evaluation Usability – Inclusive Design – Information Architecture**
+
+<table>
+    <tr>
+        <th>CARRERA</th>
+        <td>Ingeniería de Software</td>
+    </tr>
+    <tr>
+        <th>CURSO</th>
+        <td>Arquitecturas de Software Emergentes</td>
+    </tr>
+    <tr>
+        <th>NRC</th>
+        <td>9061</td>
+    </tr>
+    <tr>
+        <th>PROFESOR</th>
+        <td>Ernesto Ocampo Tello</td>
+    </tr>
+    <tr>
+        <th>AUDITOR</th>
+        <td>Resolum</td>
+    </tr>
+    <tr>
+        <th>CLIENTE(S)</th>
+        <td>Jaime Ramos, Gerardo Encarnación, Vanessa Torres, Manuel Molina, Jenny Yalan, Renzo Navarrete</td>
+    </tr>
+</table>
+
+**SITE o APP A EVALUAR:** Alivia: Landing Page, Aplicación Web (cuidador y negocio) y Aplicación Móvil
+
+---
+
+**TAREAS A EVALUAR:**
+
+El alcance de esta evaluación incluye la revisión de la usabilidad de las siguientes tareas:
+
+1. Inicio de sesión y recuperación de contraseña.
+2. Elección de plan durante la contratación guiada (landing y web del cuidador).
+3. Registro del hogar y de la persona asistida.
+4. Configuración de dispositivos por habitación.
+5. Reporte de una incidencia técnica desde la web del cuidador.
+6. Consulta del estado de los dispositivos desde la aplicación móvil.
+7. Programación y consulta de actividades de la persona asistida.
+8. Asignación de un técnico a una orden técnica (web de negocio).
+
+No están incluidas en esta versión de la evaluación las siguientes tareas:
+
+1. Gestión de empleados, contratos y horarios laborales.
+2. Flujos del técnico en la aplicación móvil (diagnóstico, evidencias y cierre de orden).
+3. Interacción por voz con el dispositivo IoT.
+4. Suscripción a notificaciones push.
+
+---
+
+**ESCALA DE SEVERIDAD:**
+
+Los errores serán puntuados tomando en cuenta la siguiente escala de severidad:
+
+| Nivel | Descripción                                                                                                                                                                                        |
+| ----- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1     | Problema superficial: puede ser fácilmente superado por el usuario o ocurre con muy poca frecuencia. No necesita ser arreglado a no ser que exista disponibilidad de tiempo.                       |
+| 2     | Problema menor: puede ocurrir un poco más frecuentemente o es un poco más difícil de superar para el usuario. Se le debería asignar una prioridad baja resolverlo de cara al siguiente release. |
+| 3     | Problema mayor: ocurre frecuentemente o los usuarios no son capaces de resolverlos. Es importante que sean corregidos y se les debe asignar una prioridad alta.                                     |
+| 4     | Problema muy grave: un error de gran impacto que impide al usuario continuar con el uso de la herramienta. Es imperativo que sea corregido antes del lanzamiento.                                  |
+
+---
+
+**TABLA RESUMEN:**
+
+| # | Problema                                                                                              | Escala de severidad | Heurística/Principio violada(o)                                                              |
+|---|-------------------------------------------------------------------------------------------------------|---------------------|----------------------------------------------------------------------------------------------|
+| 1 | El plan Personalizado cambia de nombre y de precio entre la landing y la web, y su costo final no se puede estimar | 3                   | Usability: Consistencia y estándares / Information Architecture: Is it understandable?       |
+| 2 | La pantalla de un dispositivo desconectado en la app móvil no ofrece ninguna acción para resolver el problema      | 3                   | Usability: Ayudar a reconocer, diagnosticar y recuperarse de errores                         |
+| 3 | El formulario "Reportar incidencia" usa fecha en formato mes/día/año y hora de 12 horas                           | 2                   | Usability: Consistencia y estándares / Coincidencia con el mundo real                        |
+
+---
+
+**DESCRIPCIÓN DE PROBLEMAS:**
+
+> _Los siguientes hallazgos provienen de la inspección heurística de los diseños de alta fidelidad de la landing page y de las aplicaciones web y móvil (capítulo 6). Deben corroborarse y/o ampliarse con las observaciones recogidas en las entrevistas de validación._
+
+**PROBLEMA #1:** El plan Personalizado cambia de nombre y de precio entre la landing y la web, y su costo final no se puede estimar
+
+Severidad: 3
+Heurística violada: Usability: Consistencia y estándares (y Information Architecture: Is it understandable?)
+
+Problema:
+
+En la sección "Planes" de la landing page, el primer plan se llama **Esencial** (S/ 99 al mes) y el segundo **Personalizado**, con el precio "A Cotizar / según evaluación". Cuando el cuidador pasa a la web y llega a la pantalla "Elige el plan adecuado para tu hogar", los mismos planes aparecen como **Plan Base** (S/ 99 al mes) y **Plan Personalizado**, ahora con el precio "Desde S/ 149 / mes". El catálogo de planes de la web de negocio vuelve a usar el nombre "Esencial". Una persona que decidió en la landing puede creer que está contratando otro producto, o que el precio cambió.
+
+Además, el costo del plan Personalizado no se puede estimar con la información de la pantalla. El "Desde S/ 149" convive con cargos adicionales ("2 o más habitaciones (+ S/ 35/mes c/u)", "Dispositivos a medida (+ S/ 15 - S/ 25/mes c/u)"), y no queda claro qué incluye la base. El interruptor "Facturación Anual · Ahorra 2 meses" tampoco muestra el precio anual de ninguno de los planes. Para familias que contratan un servicio de cuidado con un presupuesto limitado, esta falta de claridad dificulta comparar y decidir.
+
+Evidencia (landing page, sección Planes):
+
+<p align="center">
+  <img src="https://i.imgur.com/XB8zgAM.png" alt="heuristic-1-landing"/>
+</p>
+
+Evidencia (web del cuidador, Elección de plan):
+
+<p align="center">
+  <img src="https://i.imgur.com/F2OH9fN.png" alt="heuristic-1-web"/>
+</p>
+
+Recomendación:
+
+Unificar el nombre y el precio de cada plan en todos los canales (por ejemplo, "Plan Base" y "Plan Personalizado, desde S/ 149") y mostrar en la landing la misma cifra de referencia que muestra la web. En el plan Personalizado, indicar qué incluye el precio base y añadir un estimador sencillo que sume habitaciones y dispositivos. Al activar la facturación anual, mostrar el importe anual y su equivalente mensual.
+
+---
+
+**PROBLEMA #2:** La pantalla de un dispositivo desconectado en la app móvil no ofrece ninguna acción para resolver el problema
+
+Severidad: 3
+Heurística violada: Usability: Ayudar a los usuarios a reconocer, diagnosticar y recuperarse de errores
+
+Problema:
+
+En la pantalla "Detalle del dispositivo" de la aplicación móvil del cuidador, el sensor "Ventana del balcón" aparece como Desconectado, con el mensaje "Conexión interrumpida", batería al 15 % y un aviso de que el último estado conocido ("Ventana abierta") puede haber cambiado. La pantalla diagnostica bien el problema, pero la única acción disponible es "Ver historial del dispositivo". No hay un botón para reportar la falla, contactar a soporte ni pasos para intentar recuperar la conexión, como revisar o cambiar la batería. Los mockups de la vista móvil del cuidador tampoco incluyen una pantalla para reportar incidencias; esa función existe solo en la web.
+
+El estado "Desconectado" se repite tres veces (etiqueta superior, aviso rojo y fila "Estado actual") mientras falta la acción que el cuidador necesita. En un producto de seguridad para personas con discapacidad motora severa, dejar sin salida a quien detecta un dispositivo caído puede retrasar la atención.
+
+<p align="center">
+  <img src="https://i.imgur.com/eu3Rt7n.png" alt="heuristic-2" height="600"/>
+</p>
+
+Recomendación:
+
+Añadir en esta pantalla un botón primario "Reportar incidencia" que abra el formulario con el dispositivo ya seleccionado, y una acción secundaria "Contactar a soporte". Incluir una lista corta de pasos de verificación (cambiar batería, acercar el dispositivo al hub) y reducir la repetición del estado a un solo lugar visible.
+
+---
+
+**PROBLEMA #3:** El formulario "Reportar incidencia" usa fecha en formato mes/día/año y hora de 12 horas
+
+Severidad: 2
+Heurística violada: Usability: Consistencia y estándares (y Coincidencia entre el sistema y el mundo real)
+
+Problema:
+
+En el panel "Reportar incidencia" de la web del cuidador, el campo "Fecha del incidente" muestra **10/15/2024** (mes/día/año) y "Hora del incidente" muestra **10:15 AM**. Los usuarios de Alivia viven en Lima y usan el formato día/mes/año. En la misma pantalla, el historial de tickets del fondo ya escribe "Resuelto el 02/10/2024" en día/mes/año y "Reportado ayer 16:40" en formato de 24 horas, y la web de negocio muestra horarios como "10:00 - 12:00 hrs". Una fecha como 02/10/2024 es ambigua para quien está acostumbrado a un formato y ve el otro, y puede registrar la incidencia con un día o un mes equivocado. Ese dato lo usa el técnico para preparar la visita.
+
+<p align="center">
+  <img src="https://i.imgur.com/J8jTyS4.png" alt="heuristic-3"/>
+</p>
+
+Recomendación:
+
+Usar día/mes/año y hora de 24 horas en todo el producto, con un selector de fecha que muestre el formato esperado (dd/mm/aaaa) y que proponga por defecto la fecha y hora actuales. Definir el formato en las Style Guidelines para que web y móvil lo apliquen igual.
+
 ## 7.4. Video About-the-Product
 
 Este video fue elaborado con el propósito de presentar la propuesta de valor que ofrece la solución, **Alivia**, exhibiendo el flujo y ecosistema de funcionamiento. El contenido en el video destaca la integración de los siguientes componentes:
