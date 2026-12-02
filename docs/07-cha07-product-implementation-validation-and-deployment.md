@@ -4164,9 +4164,67 @@ Los pasos seguidos para esta distribución fueron los siguientes:
 
 ### 7.3.1. Diseño de entrevistas de validación
 
+Las entrevistas de validación ponen a los dos segmentos objetivo frente a la solución para comprobar si resuelve la dependencia de terceros descrita en la sección 1.2.1. Cada sesión combina una breve demostración o recorrido guiado de la solución con preguntas abiertas. Las preguntas personales caracterizan al entrevistado y las específicas recogen su reacción a cada flujo evaluado.
+
+**Segmento objetivo 1: Persona con discapacidad motora (en situación de postración)**
+
+***Elementos a incluir en la sesión:***
+
+- Demostración del dispositivo de voz: palabra de activación, comando para encender una luz o abrir una puerta o ventana, y confirmación del sistema.
+- Demostración de la solicitud de ayuda por voz y del aviso que recibe el cuidador.
+- Escenario de comando no entendido (el sistema pide repetir) y escenario sin conexión a Internet.
+- Flujos de usuario a validar: control de luces, puertas y ventanas por voz, solicitud de auxilio, y funcionamiento sin Internet.
+
+***Preguntas personales:***
+
+- ¿Cuál es su nombre y su edad?
+- ¿Con quién vive y quién le brinda ayuda habitualmente en su día a día?
+- ¿Qué dispositivos utiliza actualmente en casa: celular, tableta, asistente de voz u otro?
+
+***Preguntas específicas:***
+
+- Después de ver la demostración, ¿con sus propias palabras qué cree que hace Alivia por usted?
+- ¿Le resultó natural decir la palabra de activación y luego una orden como "enciende la luz"? ¿Qué palabras o frases usaría usted en lugar de esas?
+- ¿Qué tan cómodo/a se sentiría abriendo una puerta o una ventana con su voz? ¿Qué le haría sentir seguro/a al hacerlo?
+- ¿Cómo sabría que el sistema entendió su orden? ¿Qué confirmación prefiere: una luz, un sonido o una respuesta hablada?
+- Cuando el sistema no entiende la orden y le pide repetirla en lugar de actuar, ¿qué le parece? ¿Cómo prefiere que se lo indique?
+- Si necesitara ayuda y dijera que la necesita, ¿qué espera que ocurra a continuación? ¿Qué tan tranquilo/a lo dejaría saber que su cuidador recibe un aviso?
+- Si se cae el Internet o el Wi-Fi y el sistema sigue funcionando, ¿cambia en algo su confianza en él?
+- ¿Qué situación le preocuparía más que ocurriera con este sistema: que abra algo sin que usted lo pida, que no responda cuando lo necesita u otra?
+- ¿Hay alguna actividad de su hogar que le gustaría controlar con la voz y que no vio en la demostración?
+- Del 1 al 5, ¿qué tan útil le sería Alivia en su día a día, y qué cambiaría o necesitaría para usarla todos los días?
+
+**Segmento objetivo 2: Familiar o cuidador de persona con discapacidad**
+
+***Elementos a incluir en la sesión:***
+
+- Landing page: propuesta de valor y sección de planes.
+- Aplicación web del cuidador: contratación guiada (elección de plan), registro del hogar y de la persona asistida, configuración de dispositivos por habitación, reporte de incidencia.
+- Aplicación móvil del cuidador: inicio, notificaciones y alertas, estado de dispositivos e historial.
+- Flujos de usuario a validar: elección de plan, registro del hogar y de la persona asistida, configuración de dispositivos, recepción y atención de una alerta, consulta del estado de un dispositivo desconectado, y reporte de una incidencia técnica.
+
+***Preguntas personales:***
+
+- ¿Cuál es su nombre y su edad?
+- ¿Qué relación tiene con la persona a la que cuida y vive en el mismo hogar que ella? ¿Comparte el cuidado con alguien más?
+- ¿Qué dispositivo usa con mayor frecuencia: celular, tableta o computadora?
+
+***Preguntas específicas:***
+
+- Al ver la landing page, ¿qué entiende que ofrece Alivia? ¿Qué información le falta para decidir si lo contrataría?
+- En la pantalla de planes, ¿qué diferencia entiende entre el plan Base y el Personalizado? ¿Podría estimar cuánto pagaría al mes?
+- Al registrar el hogar y a la persona asistida, ¿hubo algún paso o dato que le resultó confuso o innecesario?
+- Al configurar los dispositivos por habitación, ¿cuánto tiempo cree que le tomaría hacerlo sin ayuda técnica? ¿Qué le haría falta?
+- Cuando llega una alerta de auxilio a su celular, ¿qué información espera ver primero? ¿La pantalla mostrada se la da?
+- En el inicio y el historial de la aplicación, ¿encuentra lo que necesita saber sobre la persona y el hogar? ¿Qué sobra y qué falta?
+- Al ver un dispositivo desconectado o con batería baja, ¿qué esperaría poder hacer desde esa misma pantalla?
+- Al reportar una incidencia, ¿le resultó claro lo que debía llenar? ¿Qué dato adicional esperaría que le pidieran?
+- ¿Qué tan dispuesto/a estaría a que la persona haga sus actividades con el sistema sin su intervención directa? ¿Qué le daría tranquilidad, por ejemplo, que funcione sin Internet?
+- El audio de las órdenes se procesa dentro del hogar y no se envía a Internet. ¿Le importa esto al decidir si contrataría el servicio? ¿Qué más necesitaría saber sobre la privacidad?
+
 ### 7.3.2. Registro de entrevistas de validación
 
-**Segmento 1: Nombre del segmento 1**
+**Segmento 1: Personas con discapacidad motora**
 
 <table>
     <tr>
@@ -4174,26 +4232,26 @@ Los pasos seguidos para esta distribución fueron los siguientes:
     </tr>
     <tr>
         <td><strong>Nombre</strong></td>
-        <td>Nombre del entrevistado</td>
+        <td>Jaime</td>
     </tr>
     <tr>
         <td><strong>Apellidos</strong></td>
-        <td>Apellidos del entrevistado</td>
+        <td>Ramos García</td>
     </tr>
     <tr>
         <td><strong>Edad</strong></td>
-        <td>XX años</td>
+        <td>65 años</td>
     </tr>
     <tr>
-        <td><strong>Rol</strong></td>
-        <td>Rol o puesto del entrevistado</td>
+        <td><strong>distrito</strong></td>
+        <td>San Martin de Porres</td>
     </tr>
     <tr>
         <td><strong>Evidencia</strong></td>
         <td>
         <div align="center">
             <img 
-                src="" 
+                src="https://imgur.com/U2Zsvng.png" 
                 style="width:100%; max-width:720px; height:500px; object-fit:cover; object-position:center; display:block; margin:0 auto;"
                 alt="">
         </div>
@@ -4201,25 +4259,288 @@ Los pasos seguidos para esta distribución fueron los siguientes:
     </tr>
     <tr>
         <td><strong>Link</strong></td>
-        <td><a href="https://bit.ly/41kf54H">https://bit.ly/41kf54H</a></td>
+        <td><a href="https://bit.ly/4hwVtD3">https://bit.ly/4hwVtD3</a></td>
     </tr>
     <tr>
         <td><strong>Timing donde inicia la entrevista</strong></td>
-        <td>00:08 min</td>
+        <td>00:00 min</td>
     </tr>
     <tr>
         <td><strong>Duración de la entrevista</strong></td>
-        <td>04:31 min</td>
+        <td>04:26 min</td>
     </tr>
     <tr>
         <td><strong>Resumen</strong></td>
         <td>
-        Resumen de la entrevista
+Valora sobre todo abrir y cerrar ventanas por voz, que hoy le es imposible. Prefiere confirmaciones simples (voz o sonido) y espera que el aviso automático al cuidador mejore su llamada telefónica actual. El comando de ventanas le resulta natural y entiende la confirmación sin aprender pantallas nuevas. Necesita un lenguaje de comandos muy simple y confirmaciones auditivas claras
+       </td>
+    </tr>
+</table>
+
+
+<table>
+    <tr>
+        <th colspan="2" style="text-align:center;">Entrevista #2</th>
+    </tr>
+    <tr>
+        <td><strong>Nombre</strong></td>
+        <td> Gerardo Alfredo</td>
+    </tr>
+    <tr>
+        <td><strong>Apellidos</strong></td>
+        <td>Encarnación Ramirez </td>
+    </tr>
+    <tr>
+        <td><strong>Edad</strong></td>
+        <td>61 años</td>
+    </tr>
+    <tr>
+        <td><strong>distrito</strong></td>
+        <td>San Martin de Porres</td>
+    </tr>
+    <tr>
+        <td><strong>Evidencia</strong></td>
+        <td>
+        <div align="center">
+            <img 
+                src="https://imgur.com/R5DGVTS.png" 
+                style="width:100%; max-width:720px; height:500px; object-fit:cover; object-position:center; display:block; margin:0 auto;"
+                alt="">
+        </div>
+        </td>
+    </tr>
+    <tr>
+        <td><strong>Link</strong></td>
+        <td><a href="https://bit.ly/4hwVtD3">https://bit.ly/4hwVtD3</a></td>
+    </tr>
+    <tr>
+        <td><strong>Timing donde inicia la entrevista</strong></td>
+        <td>04:26 min</td>
+    </tr>
+    <tr>
+        <td><strong>Duración de la entrevista</strong></td>
+        <td>14:42 min</td>
+    </tr>
+    <tr>
+        <td><strong>Resumen</strong></td>
+        <td>
+Entiende rápido la propuesta por su experiencia en programación y defiende la voz como método más inclusivo. Cuestiona la precisión del reconocimiento y el tamaño del vocabulario, y pide ver el nivel de batería. Confía en la precisión del reconocimiento y valora el procesamiento dentro del hogar. Pide personalizar comandos y recibir datos técnicos del estado de los dispositivos.
         </td>
     </tr>
 </table>
 
-**Segmento 2: Nombre del segmento 2**
+<br>
+
+<table>
+    <tr>
+        <th colspan="2" style="text-align:center;">Entrevista #3</th>
+    </tr>
+    <tr>
+        <td><strong>Nombre</strong></td>
+        <td>Vanessa Ingrid</td>
+    </tr>
+    <tr>
+        <td><strong>Apellidos</strong></td>
+        <td>Torres Vilca</td>
+    </tr>
+    <tr>
+        <td><strong>Edad</strong></td>
+        <td>44 años</td>
+    </tr>
+   <tr>
+        <td><strong>distrito</strong></td>
+        <td>San Martin de Porres</td>
+    </tr>
+    <tr>
+        <td><strong>Evidencia</strong></td>
+        <td>
+        <div align="center">
+            <img 
+                src="https://imgur.com/DQCThLK.png" 
+                style="width:100%; max-width:420px; height:600px; object-fit:cover; object-position:center; display:block; margin:0 auto;"
+                alt="">
+        </div>
+        </td>
+    </tr>
+    <tr>
+        <td><strong>Link</strong></td>
+        <td><a href="https://bit.ly/4hwVtD3">https://bit.ly/4hwVtD3</a></td>
+    </tr>
+    <tr>
+        <td><strong>Timing donde inicia la entrevista</strong></td>
+        <td>19:10 min</td>
+    </tr>
+    <tr>
+        <td><strong>Duración de la entrevista</strong></td>
+        <td>05:33 min</td>
+    </tr>
+    <tr>
+        <td><strong>Resumen</strong></td>
+        <td>
+Acepta de inmediato la propuesta. Valora encender la luz y cerrar la puerta de su habitación, que hoy no alcanza por su estatura sentada. El comando de voz le resulta natural y el aviso de auxilio le importa mucho. El sistema la entiende a distancia del dispositivo y  la solicitud de ayuda le da tranquilidad cuando está sola. Solicita funciones fuera del alcance actual, como ayuda para acostarse o ir al baño.    
+        </td>
+    </tr>
+</table>
+
+
+**Segmento 2: Familiares o cuidadores de la persona con discapacidad**
+
+<table>
+    <tr>
+        <th colspan="2" style="text-align:center;">Entrevista #1</th>
+    </tr>
+    <tr>
+        <td><strong>Nombre</strong></td>
+        <td>Manuel Alejandroo</td>
+    </tr>
+    <tr>
+        <td><strong>Apellidos</strong></td>
+        <td>Molina Vázquez</td>
+    </tr>
+    <tr>
+        <td><strong>Edad</strong></td>
+        <td>23 años</td>
+    </tr>
+   <tr>
+        <td><strong>distrito</strong></td>
+        <td>Los olivos</td>
+    </tr>
+    <tr>
+        <td><strong>Evidencia</strong></td>
+        <td>
+        <div align="center">
+            <img 
+                src="https://imgur.com/lZd0SaE.png" 
+                style="width:100%; max-width:720px; height:500px; object-fit:cover; object-position:center; display:block; margin:0 auto;"
+                alt="Imagen de la entrevista">
+        </div>
+        </td>
+    </tr>
+    <tr>
+        <td><strong>Link</strong></td>
+        <td><a href="https://bit.ly/4hwVtD3">https://bit.ly/4hwVtD3</a></td>
+    </tr>
+    <tr>
+        <td><strong>Timing donde inicia la entrevista</strong></td>
+        <td>24:46 min</td>
+    </tr>
+    <tr>
+        <td><strong>Duración de la entrevista</strong></td>
+        <td>03:02 min</td>
+    </tr>
+    <tr>
+        <td><strong>Resumen</strong></td>
+        <td>
+Busca el costo y lo que incluye cada plan antes de decidir. Evalúa las notificaciones con el criterio de que sean escritas, breves y claras, porque en clases o en la calle no escucha audios. Pregunta qué pasa si un comando falla. Si el texto de las alertas se lee de un vistazo, si entiende el costo final y si el descarte de comandos ambiguos le da seguridad. Pide un costo final claro y notificaciones muy breves.
+       </td>
+    </tr>
+</table>
+
+<br>
+
+<table>
+    <tr>
+        <th colspan="2" style="text-align:center;">Entrevista #2</th>
+    </tr>
+    <tr>
+        <td><strong>Nombre</strong></td>
+        <td>Jenny Lourdes</td>
+    </tr>
+    <tr>
+        <td><strong>Apellidos</strong></td>
+        <td>Yalan Igreda</td>
+    </tr>
+    <tr>
+        <td><strong>Edad</strong></td>
+        <td>62 años</td>
+    </tr>
+    <tr>
+        <td><strong>distrito</strong></td>
+        <td>San Martin de Porres</td>
+    </tr>
+    <tr>
+        <td><strong>Evidencia</strong></td>
+        <td>
+        <div align="center">
+            <img 
+                src="https://imgur.com/9klfdpI.png" 
+                style="width:100%; max-width:720px; height:500px; object-fit:cover; object-position:center; display:block; margin:0 auto;"
+                alt="">
+        </div>
+        </td>
+    </tr>
+    <tr>
+        <td><strong>Link</strong></td>
+        <td><a href="https://bit.ly/4hwVtD3">https://bit.ly/4hwVtD3</a></td>
+    </tr>
+    <tr>
+        <td><strong>Timing donde inicia la entrevista</strong></td>
+        <td>27:55 min</td>
+    </tr>
+    <tr>
+        <td><strong>Duración de la entrevista</strong></td>
+        <td>05:20 min</td>
+    </tr>
+    <tr>
+        <td><strong>Resumen</strong></td>
+        <td>
+Completa el registro y la configuración en la web con comodidad con las instrucciones. Valora la alerta con confirmación, el historial y la red de cuidado para compartir turnos con su hermana y el personal de apoyo. Le permite visualizar a cada cuidador invitado, si la alerta llega sin demora y si sabe cómo contactar a soporte ante una falla. Pide permisos diferenciados entre cuidadores y una vía de soporte visible. 
+        </td>
+    </tr>
+</table>
+
+<br>
+
+<table>
+    <tr>
+        <th colspan="2" style="text-align:center;">Entrevista #3</th>
+    </tr>
+    <tr>
+        <td><strong>Nombre</strong></td>
+        <td> Renzo Alfonso </td>
+    </tr>
+    <tr>
+        <td><strong>Apellidos</strong></td>
+        <td>Navarrete</td>
+    </tr>
+    <tr>
+        <td><strong>Edad</strong></td>
+        <td>34 años</td>
+    </tr>
+    <tr>
+        <td><strong>distrito</strong></td>
+        <td>Los Olivos</td>
+    </tr>
+    <tr>
+        <td><strong>Evidencia</strong></td>
+        <td>
+        <div align="center">
+            <img 
+                src="https://imgur.com/9C6hMqd.png" 
+                style="width:100%; max-width:720px; height:500px; object-fit:cover; object-position:center; display:block; margin:0 auto;"
+                alt="">
+        </div>
+        </td>
+    </tr>
+    <tr>
+        <td><strong>Link</strong></td>
+        <td><a href="https://bit.ly/4hwVtD3">https://bit.ly/4hwVtD3</a></td>
+    </tr>
+    <tr>
+        <td><strong>Timing donde inicia la entrevista</strong></td>
+        <td>33:16 min</td>
+    </tr>
+    <tr>
+        <td><strong>Duración de la entrevista</strong></td>
+        <td>04:00 min</td>
+    </tr>
+    <tr>
+        <td><strong>Resumen</strong></td>
+        <td>
+Compara Alivia con sus cámaras y su aplicación actual. Valora las alertas de auxilio y de dispositivo desconectado y quiere actuar desde la misma pantalla. Exige seguridad absoluta. Se siente inseguro si prefiere la solución sin cámaras o con cámaras, si le interesa el procesamiento local del audio y si puede reportar una falla desde la alerta. Solicita medición de signos vitales, que no está en el alcance de Alivia, y acciones directas en las pantallas de estado.
+        </td>
+    </tr>
+</table>
 
 ### 7.3.3. Evaluación según heurísticas
 
