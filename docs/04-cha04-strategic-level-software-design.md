@@ -10,6 +10,15 @@ Como parte de este diseño, se plantea incorporar n8n, una plataforma de automat
 
 Desde la perspectiva de las arquitecturas emergentes, la solución adopta un enfoque híbrido que combina varios estilos complementarios. La arquitectura Edge-Fog-Cloud distribuye las responsabilidades en tres niveles: los dispositivos IoT en el borde capturan la voz y ejecutan las acciones físicas; la capa Fog, ubicada en el propio hogar, procesa localmente los comandos mediante el modelo de reconocimiento de voz y garantiza la autonomía de la persona asistida aun sin Internet; y la nube concentra la supervisión remota, la gestión del cuidado y la información histórica. Sobre esta distribución, la Arquitectura Orientada a Eventos (Event-Driven Architecture) desacopla los componentes, ya que las acciones, fallas y solicitudes de auxilio se publican como eventos a través de un message broker local y se sincronizan con la nube cuando existe conexión, siguiendo un enfoque offline-first que conserva los eventos pendientes sin duplicarlos. En la nube, el monolito modular organiza el backend en módulos alineados con los bounded contexts del dominio, lo que mantiene una baja complejidad operativa y permite evolucionar posteriormente hacia microservicios, mientras que la persistencia políglota separa los datos transaccionales de la telemetría de los dispositivos.
 
+Así, Alivia combina Edge Computing, Internet de las Cosas e Inteligencia Artificial para que la persona con discapacidad motora severa deje de depender de un tercero en las acciones cotidianas de su hogar. Los dispositivos IoT hacen posible el contacto con el entorno: un micrófono con ESP32 escucha la voz de la persona y los actuadores físicos abren o cierran puertas y ventanas y encienden o apagan luces, de modo que una orden hablada reemplaza el gesto que la persona no puede hacer. La Inteligencia Artificial interpreta esa orden: un modelo ligero detecta la palabra de activación, transcribe el comando y lo compara con un vocabulario reducido de intenciones. Si la confianza es menor al 75 %, el sistema descarta la acción y pide repetir el comando, así que no ejecuta nada ambiguo sobre el entorno físico de una persona vulnerable. El Edge Computing garantiza que todo esto funcione dentro del hogar: la transcripción y la decisión se ejecutan en un nodo local, con un broker MQTT y comunicación alternativa por Bluetooth Low Energy cuando falla el Wi-Fi, y la respuesta llega en menos de 1,5 segundos aunque no haya Internet. Esto responde al hecho de que la mayoría del segmento no usa Internet y a la meta de que el 99 % de los usuarios sin red o con caídas siga completando sus actividades. Mientras tanto, los eventos locales se guardan y se sincronizan con la nube cuando hay conexión, lo que permite al cuidador recibir alertas, supervisar el hogar a distancia y configurar el sistema sin estar presente. Con ello Alivia apunta a las metas del proyecto: que la persona realice por sí misma al menos el 70 % de sus actividades básicas, que las intervenciones rutinarias del cuidador bajen 65 % y que el tiempo por actividad se reduzca 60 %.
+
+| Tecnología              | Qué hace en Alivia                                                                                                                                                                                                              | Parte de la problemática que resuelve                                                                                                                           |
+| ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| IoT                     | Micrófono con ESP32 que captura la voz; actuadores de puerta, ventana y luz (firmware en C++, comunicación por MQTT); sensores y estado de dispositivos visibles para el cuidador                                               | La persona no puede accionar físicamente su entorno; el cuidador no sabe qué ocurre en el hogar sin estar presente                                              |
+| Inteligencia Artificial | Detección de palabra de activación (TFLite Micro), transcripción local (motor tipo Vosk) y mapeo de intención con umbral de confianza del 75 %                                                                                  | La persona necesita dar órdenes sin usar las manos, y el sistema no debe actuar por error sobre puertas o luces                                                 |
+| Edge Computing          | Arquitectura Edge-Fog-Cloud: procesamiento en un nodo local, broker MQTT local, failover Wi-Fi a BLE (alcance de 8 a 10 m), servicio Python y Flask con respuesta menor a 1,5 s, almacenamiento local y sincronización diferida | La dependencia de Internet, la latencia y la privacidad del audio dentro del hogar 1                                                                            |
+| n8n                     | Orquestador que apoya al API en la nube a ejecutar procesos repetitivos como las notificaciones y alertas asociadas a medicamentos y la red de cuidado                                                                          | La dependencia de que el API haga todo y que permite integrar servicios que brinden apoyo a la solución sin necesidad de modificar la lógica de negocio del API |
+
 ### 4.1.2. Attribute-Driven Design Inputs
 
 Esta sección presenta las funcionalidades principales y los escenarios de calidad que orientan las decisiones arquitectónicas de Alivia.
@@ -1813,6 +1822,75 @@ A continuación, se resume las decisiones tomadas por el equipo para el diseño 
         <td>La arquitectura debe distinguir entre estado actual, último estado conocido y estado desconocido para evitar presentar información desactualizada como si fuera actual.</td>
     </tr>
 </table>
+
+### 4.1.7. Failure Matrix
+
+La matriz de fallas (_Failure Matrix_) consolida el análisis preventivo de los posibles modos de falla identificados en la arquitectura estratégica de Alivia, abarcando desde la capa física IoT y los nodos Edge en el hogar hasta el backend en Microsoft Azure, las bases de datos y los servicios externos integrados. Para cada escenario se especifica su causa potencial, el impacto sobre la autonomía y seguridad de la persona asistida, el nivel de criticidad, el mecanismo de detección y la estrategia de mitigación o recuperación derivada de las tácticas y decisiones arquitectónicas definidas.
+
+<table>
+    <tr>
+        <th>ID</th>
+        <th>Componente / Capa</th>
+        <th>Modo de Falla</th>
+        <th>Causa Potencial</th>
+        <th>Impacto en el Sistema</th>
+        <th>Criticidad</th>
+        <th>Mecanismo de Detección</th>
+        <th>Mitigación y Recuperación (Táctica / Decisión ADD)</th>
+    </tr>
+    <tr>
+        <td>FM-01</td>
+        <td>Edge de Micrófono y Modelo ML (Python / Flask)</td>
+        <td>Comando de voz no reconocido, interpretación ambigua o baja confianza en la inferencia (&lt; 75 %).</td>
+        <td>Ruido ambiental elevado (SNR &lt; 15 dB), distancia superior a 2 metros, variaciones de pronunciación o error al inicializar el modelo local.</td>
+        <td>Riesgo de ejecutar una acción física no deseada (como abrir puertas o ventanas) o impedir la interacción por voz del usuario.</td>
+        <td>Alta</td>
+        <td>Evaluación del puntaje de confianza (&lt; 75 %), validación de muestra de audio y registro de error en logs locales del Edge.</td>
+        <td><strong>Confidence Threshold + Safe Default &amp; Abstention</strong> (<code>AD-QA-02</code>, <code>AD-AC-03</code>, <code>TS-49</code>): abstenerse de accionar dispositivos físicos, solicitar repetición mediante <em>Voice Feedback</em> (<code>AD-QA-15</code>) y aislar fallos del modelo sin bloquear el servicio Flask.</td>
+    </tr>
+    <tr>
+        <td>FM-02</td>
+        <td>Conectividad Local y Message Broker (Wi-Fi / MQTT)</td>
+        <td>Pérdida o degradación de la red Wi-Fi doméstica o indisponibilidad temporal del broker de mensajería local.</td>
+        <td>Falla o reinicio del router del hogar, interferencia electromagnética o caída momentánea del proceso local del broker.</td>
+        <td>Interrupción en la transmisión de comandos hacia los actuadores, comprometiendo el límite de latencia (≤ 1,5 s) y la continuidad operativa.</td>
+        <td>Alta</td>
+        <td>Ausencia de confirmación (ACK) en la ventana definida o pérdida de <em>Heartbeat</em> entre el nodo Edge y los módulos ESP32.</td>
+        <td><strong>Failover Wi-Fi → BLE + Edge Computing</strong> (<code>AD-QA-01</code>, <code>TS-33</code>): conmutar automáticamente al canal directo Bluetooth Low Energy en rango doméstico (8–10 m) en ≤ 2,5 s, manteniendo el 100 % de acciones esenciales offline con reintentos controlados.</td>
+    </tr>
+    <tr>
+        <td>FM-03</td>
+        <td>Hardware IoT y Actuadores (ESP32, puertas, ventanas, luces)</td>
+        <td>Bloqueo físico del actuador, agotamiento de batería o falta de respuesta tras enviar una orden.</td>
+        <td>Obstrucción mecánica en puerta o ventana, corte de suministro eléctrico, descarga de batería o salida de cobertura BLE.</td>
+        <td>Riesgo para la integridad física del usuario e inconsistencia entre el estado real del dispositivo y la vista de supervisión del cuidador.</td>
+        <td>Crítica</td>
+        <td>Supervisión periódica por <em>Heartbeat</em> (<code>AD-QA-20</code>), lectura de nivel de batería y verificación obligatoria de confirmación del actuador.</td>
+        <td><strong>Safe Default + Device State Registry</strong> (<code>US19</code>, <code>US20</code>, <code>AD-AC-03</code>): detener inmediatamente la maniobra ante bloqueo o estado desconocido, conservar el último estado conocido en SQLite local y generar una alerta preventiva o crítica al cuidador.</td>
+    </tr>
+    <tr>
+        <td>FM-04</td>
+        <td>Conectividad Cloud y Módulo de Sincronización (Edge / App Móvil)</td>
+        <td>Interrupción temporal o prolongada de Internet entre la vivienda o el móvil y la API en la nube.</td>
+        <td>Caída del proveedor de Internet (ISP), pérdida de datos móviles del cuidador o indisponibilidad temporal de red externa.</td>
+        <td>Imposibilidad de actualizar el estado remoto en tiempo real y riesgo de pérdida o duplicación de eventos al reconectar.</td>
+        <td>Alta</td>
+        <td>Errores de conexión HTTPS hacia la API central y comparación de la marca temporal de última sincronización.</td>
+        <td><strong>Store-and-Forward + Idempotency Key</strong> (<code>AD-QA-03</code>, <code>QAS-02</code>): almacenar eventos localmente en SQLite (Edge y móvil), continuar la operación local sin Internet, advertir al cuidador que la vista puede estar desactualizada y sincronizar en ≤ 5 s con <em>Retry con Backoff</em> sin duplicar registros.</td>
+    </tr>
+    <tr>
+        <td>FM-05</td>
+        <td>Evolución y Despliegue de Software y Modelos ML (Edge / Cloud)</td>
+        <td>Degradación de precisión tras actualizar el modelo de voz o regresión funcional por un despliegue defectuoso.</td>
+        <td>Despliegue de un modelo ML no calibrado para el ambiente acústico del hogar o inconsistencias de configuración entre staging y producción.</td>
+        <td>Incremento de comandos rechazados o falsos positivos en el hogar, o interrupción del servicio tras una liberación.</td>
+        <td>Media</td>
+        <td>Pruebas automatizadas de regresión acústica (precisión &lt; 85 % / 90–95 %) y monitoreo de errores post-despliegue.</td>
+        <td><strong>Model Versioning + Rollback + IaC</strong> (<code>AD-QA-14</code>): versionar modelos ML con capacidad de reversión inmediata a la última versión estable y estandarizar despliegues reproducibles mediante Terraform, imágenes en Azure Container Registry y flujos de GitHub Actions.</td>
+    </tr>
+</table>
+
+A partir de esta matriz, cada modo de falla crítico queda cubierto por al menos una táctica arquitectónica y un mecanismo de detección verificable, lo que permite profundizar en el diseño estratégico guiado por el dominio (DDD) en la siguiente sección asegurando la resiliencia, privacidad y autonomía operativa de Alivia.
 
 ## 4.2. Strategic-Level Domain-Driven Design (DDD)
 
