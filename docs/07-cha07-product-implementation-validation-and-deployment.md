@@ -4164,6 +4164,64 @@ Los pasos seguidos para esta distribución fueron los siguientes:
 
 ### 7.3.1. Diseño de entrevistas de validación
 
+Las entrevistas de validación ponen a los dos segmentos objetivo frente a la solución para comprobar si resuelve la dependencia de terceros descrita en la sección 1.2.1. Cada sesión combina una breve demostración o recorrido guiado de la solución con preguntas abiertas. Las preguntas personales caracterizan al entrevistado y las específicas recogen su reacción a cada flujo evaluado.
+
+**Segmento objetivo 1: Persona con discapacidad motora (en situación de postración)**
+
+***Elementos a incluir en la sesión:***
+
+- Demostración del dispositivo de voz: palabra de activación, comando para encender una luz o abrir una puerta o ventana, y confirmación del sistema.
+- Demostración de la solicitud de ayuda por voz y del aviso que recibe el cuidador.
+- Escenario de comando no entendido (el sistema pide repetir) y escenario sin conexión a Internet.
+- Flujos de usuario a validar: control de luces, puertas y ventanas por voz, solicitud de auxilio, y funcionamiento sin Internet.
+
+***Preguntas personales:***
+
+- ¿Cuál es su nombre y su edad?
+- ¿Con quién vive y quién le brinda ayuda habitualmente en su día a día?
+- ¿Qué dispositivos utiliza actualmente en casa: celular, tableta, asistente de voz u otro?
+
+***Preguntas específicas:***
+
+- Después de ver la demostración, ¿con sus propias palabras qué cree que hace Alivia por usted?
+- ¿Le resultó natural decir la palabra de activación y luego una orden como "enciende la luz"? ¿Qué palabras o frases usaría usted en lugar de esas?
+- ¿Qué tan cómodo/a se sentiría abriendo una puerta o una ventana con su voz? ¿Qué le haría sentir seguro/a al hacerlo?
+- ¿Cómo sabría que el sistema entendió su orden? ¿Qué confirmación prefiere: una luz, un sonido o una respuesta hablada?
+- Cuando el sistema no entiende la orden y le pide repetirla en lugar de actuar, ¿qué le parece? ¿Cómo prefiere que se lo indique?
+- Si necesitara ayuda y dijera que la necesita, ¿qué espera que ocurra a continuación? ¿Qué tan tranquilo/a lo dejaría saber que su cuidador recibe un aviso?
+- Si se cae el Internet o el Wi-Fi y el sistema sigue funcionando, ¿cambia en algo su confianza en él?
+- ¿Qué situación le preocuparía más que ocurriera con este sistema: que abra algo sin que usted lo pida, que no responda cuando lo necesita u otra?
+- ¿Hay alguna actividad de su hogar que le gustaría controlar con la voz y que no vio en la demostración?
+- Del 1 al 5, ¿qué tan útil le sería Alivia en su día a día, y qué cambiaría o necesitaría para usarla todos los días?
+
+**Segmento objetivo 2: Familiar o cuidador de persona con discapacidad**
+
+***Elementos a incluir en la sesión:***
+
+- Landing page: propuesta de valor y sección de planes.
+- Aplicación web del cuidador: contratación guiada (elección de plan), registro del hogar y de la persona asistida, configuración de dispositivos por habitación, reporte de incidencia.
+- Aplicación móvil del cuidador: inicio, notificaciones y alertas, estado de dispositivos e historial.
+- Flujos de usuario a validar: elección de plan, registro del hogar y de la persona asistida, configuración de dispositivos, recepción y atención de una alerta, consulta del estado de un dispositivo desconectado, y reporte de una incidencia técnica.
+
+***Preguntas personales:***
+
+- ¿Cuál es su nombre y su edad?
+- ¿Qué relación tiene con la persona a la que cuida y vive en el mismo hogar que ella? ¿Comparte el cuidado con alguien más?
+- ¿Qué dispositivo usa con mayor frecuencia: celular, tableta o computadora?
+
+***Preguntas específicas:***
+
+- Al ver la landing page, ¿qué entiende que ofrece Alivia? ¿Qué información le falta para decidir si lo contrataría?
+- En la pantalla de planes, ¿qué diferencia entiende entre el plan Base y el Personalizado? ¿Podría estimar cuánto pagaría al mes?
+- Al registrar el hogar y a la persona asistida, ¿hubo algún paso o dato que le resultó confuso o innecesario?
+- Al configurar los dispositivos por habitación, ¿cuánto tiempo cree que le tomaría hacerlo sin ayuda técnica? ¿Qué le haría falta?
+- Cuando llega una alerta de auxilio a su celular, ¿qué información espera ver primero? ¿La pantalla mostrada se la da?
+- En el inicio y el historial de la aplicación, ¿encuentra lo que necesita saber sobre la persona y el hogar? ¿Qué sobra y qué falta?
+- Al ver un dispositivo desconectado o con batería baja, ¿qué esperaría poder hacer desde esa misma pantalla?
+- Al reportar una incidencia, ¿le resultó claro lo que debía llenar? ¿Qué dato adicional esperaría que le pidieran?
+- ¿Qué tan dispuesto/a estaría a que la persona haga sus actividades con el sistema sin su intervención directa? ¿Qué le daría tranquilidad, por ejemplo, que funcione sin Internet?
+- El audio de las órdenes se procesa dentro del hogar y no se envía a Internet. ¿Le importa esto al decidir si contrataría el servicio? ¿Qué más necesitaría saber sobre la privacidad?
+
 ### 7.3.2. Registro de entrevistas de validación
 
 **Segmento 1: Nombre del segmento 1**
