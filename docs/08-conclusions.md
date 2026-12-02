@@ -20,6 +20,10 @@ La elección de **Microsoft Azure** frente a **Oracle Cloud Infrastructure (OCI)
 - **Ecosistema PaaS gestionado para el stack del proyecto:** Azure ofrece servicios nativos y listos para producción —como _Azure App Service_, _Azure Container Registry_ y _Azure Database for PostgreSQL_— que simplifican la operación de una API en Spring Boot y su base relacional frente a la mayor carga de configuración de infraestructura base o redes que implicaría Oracle Cloud.
 - **Control presupuestario y dimensionamiento en niveles básicos:** A través de planes _Free/Basic (B1)_ y herramientas como _Azure Cost Management_, el equipo pudo acotar el gasto mensual, establecer alertas de consumo y preservar la viabilidad económica del proyecto.
 
+La ejecución de la solución mediante sprints permitió convertir el diseño táctico y estratégico en incrementos funcionales verificables. Durante el Sprint 1 y el Sprint 2, el equipo planificó el trabajo a partir del Product Backlog, implementó los servicios web de los principales bounded contexts, los documentó con _OpenAPI/Swagger_ y respaldó cada entrega con evidencias de desarrollo, pruebas, ejecución y despliegue. Este enfoque iterativo facilitó detectar desviaciones de manera temprana, ajustar los diagramas de componentes y despliegue a la solución realmente construida y mantener la coherencia entre lo diseñado y lo implementado.
+
+Asimismo, la gestión de la configuración del software resultó determinante para la colaboración del equipo. El uso de una estrategia de ramas basada en GitFlow, la convención _Conventional Commits_, las revisiones cruzadas mediante _pull requests_ y la automatización con _GitHub Actions_ permitieron que seis integrantes trabajaran en paralelo sobre el informe y el código sin comprometer la integridad de la rama principal. Del mismo modo, la guía de estilo de código y la definición del entorno de desarrollo redujeron las inconsistencias entre aportes individuales y facilitaron la incorporación de nuevas funcionalidades en cada sprint.
+
 No obstante, la viabilidad definitiva del ecosistema completo dependerá de validar el comportamiento integrado del sistema con hardware físico real y con usuarios pertenecientes a los segmentos objetivo, especialmente en condiciones de ruido, pérdida de conectividad, fallos de dispositivos y situaciones de emergencia.
 
 #### Recomendaciones para las siguientes etapas:
@@ -39,6 +43,10 @@ No obstante, la viabilidad definitiva del ecosistema completo dependerá de vali
 - **Establecer procedimientos operativos de instalación y soporte:** Documentar guías de instalación, calibración acústica, mantenimiento preventivo, diagnóstico remoto mediante telemetría y reemplazo de equipos, asegurando que los actuadores permanezcan siempre en un estado seguro ante fallas eléctricas o mecánicas.
 
 - **Sostener la participación continua de usuarios y cuidadores:** Incorporar la retroalimentación de las entrevistas de validación y las pruebas heurísticas en cada ciclo evolutivo, comprobando que las decisiones técnicas y de infraestructura se traduzcan efectivamente en mayor autonomía y menor carga de cuidado.
+
+- **Ampliar la automatización de pruebas e integrarla al pipeline de despliegue:** Incrementar la cobertura de pruebas unitarias, de integración y de aceptación (BDD) sobre los bounded contexts críticos, e incorporarlas como requisito obligatorio en _GitHub Actions_ antes de cada despliegue hacia Azure, de modo que ningún cambio llegue a producción sin haber superado las validaciones definidas.
+
+- **Implementar monitoreo y observabilidad en los servicios desplegados:** Incorporar herramientas como _Azure Monitor_ y _Application Insights_ para registrar métricas de disponibilidad, latencia y errores de `alivia-web-services`, definir alertas ante degradaciones del servicio y correlacionar estos datos con la telemetría de los dispositivos IoT, facilitando el diagnóstico oportuno de fallas y la toma de decisiones basada en evidencia.
 
 ## Video About-the-Team
 
