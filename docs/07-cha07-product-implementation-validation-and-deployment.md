@@ -176,8 +176,8 @@ El control de versiones del código fuente de los productos de software para el 
 | Servicios Web - REST API            | https://github.com/resolum/alivia-web-services           |
 | Servicios en el borde - Controlador | https://github.com/resolum/alivia-control-edge-service   |
 | Servicios en el borde - Actuadores  | https://github.com/resolum/alivia-actuators-edge-service |
-| Aplicación embebida - Controlador   | https://github.com/resolum/embebido                      |
-| Aplicación embebida - Actuadores    |                                                          |
+| Aplicación embebida - Controlador   | https://github.com/resolum/embebido-dispositivo          |
+| Aplicación embebida - Actuadores    | https://github.com/resolum/embebido-actuador             |
 
 **Aplicación de Git Flow**
 
@@ -4097,5 +4097,24 @@ Los pasos seguidos para esta distribución fueron los siguientes:
 ### 7.3.3. Evaluación según heurísticas
 
 ## 7.4. Video About-the-Product
+
+Este video fue elaborado con el propósito de presentar la propuesta de valor que ofrece la solución, **Alivia**, exhibiendo el flujo y ecosistema de funcionamiento. El contenido en el video destaca la integración de los siguientes componentes:
+
+* **Aplicación Móvil:** Se presenta la aplicación cliente para dispositivos móviles donde se resume la funcionalidad de las alertas hacia los cuidadores de las personas con discapacidad motora.
+* **Dispositivo fisico de control:** Se presenta el dispositivo principal de la solución que es el encargado de recibir los comandos y orquestar su validación, y trasladar su ejecución a los dispositivos actuadores correspondientes.
+* **Dispositivo actuador:** Se presenta los tres tipos principales de actuadores desarrollados para Alivia. Estos se encargan de abrir puertas, controlar la iluminación y la ventilación mediante ventanas.
+
+La narrativa del video traslada al espectador a través de la necesidad identificada en el país y describiendo el funcionamiento principal de Alivia mediante el flujo correspondiente. Además, se incide en el flujo de instalación que complementa la solución para dar sentido a cómo la solución llega a los hogares.
+
+**Evidencia de publicación**
+
+<p align="center">
+  <img src="https://i.imgur.com/7sfTNg7.png" alt="Captura de pantalla de una sección del video" style="width:100%; max-width:300px; height:auto;">
+</p>
+
+**Enlace de acceso**
+
+[https://www.youtube.com/watch?v=zkeh8xSg6a8](https://www.youtube.com/watch?v=zkeh8xSg6a8)
+
 
 <div style="page-break-after: always;"></div>
