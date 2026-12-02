@@ -11,10 +11,9 @@ workspace "Alivia - Despliegue" "Diagrama de despliegue del Sistema Alivia" {
    frontendUsuarios = container "Pagina web para los usuarios" "Página web para los familiares o cuidadores" "React" "Web"
    api = container "alivia API" "API encargada de distribuir los endpoints a cada plataforma" "Java, Spring Boot" "backend"
    mongodb = container "MongoDB" "Base de datos NoSQL que almacena las peticiones enviadas por los devices hacia el backend" "Database" "Database"
-   postgress = container "PostgreSQL" "Base de datos relacional que almacena los datos del negocio: perfiles, devices, suscripciones, etc." "Database" "Database"
+   azureSql = container "Azure SQL Database" "Base de datos relacional que almacena los datos del negocio: perfiles, devices, suscripciones, etc." "SQL Server / Azure SQL" "Database"
    embebidoActuadores = container "Embebido de los actuadores" "Firmware que recibe la acción a ejecutar desde el edge y controla el hardware físico (abrir la puerta, encender la luz, etc.)" "C++"
    mobile = container "Nativo para Android y Ios" "Aplicación nativa para smartphone y iPhone" "Nativo iOS y Android" "Mobile"
-   nginx = container "nginx" "Balanceador de carga que distribuye las peticiones entrantes hacia la API" "Nginx"
    edgeActuadores = container "edge para el Actuador" "Procesa la información que le llega por medio del broker por el otro edge para ejecutar una acción como abrir la puerta,prender la luz,etc." "Python, Flask" "Edge"
    broker = container "message broker" "Recibe los comandos del edge de los dispositivos y los reenvía al edge del actuador para procesarlos sin conexión a internet" "Broker" "Broker"
    edgeMicrophone = container "Edge microphone" "Transcribe con el modelo de IA el sonido que capturó el sensor para mandarlo por medio del broker al otro edge" "Python, Flask" "Edge"
@@ -34,11 +33,10 @@ workspace "Alivia - Despliegue" "Diagrama de despliegue del Sistema Alivia" {
    edgeActuadores -> api "Envía la acción realizada y su estado (correcta, con error, fallando, etc.)"
    edgeMicrophone -> api "Envía el estado de los devices (batería baja, cargado, fallando)"
    api -> mongodb "Guarda las peticiones enviadas por los devices"
-   api -> postgress "Lee y guarda los datos del negocio" "SQL"
-   mobile -> nginx "Consume los endpoints" "HTTPS/JSON"
-   nginx -> api "Redirige las peticiones" "HTTP"
-   frontendPersonal -> nginx "Envía las peticiones" "HTTPS"
-   frontendUsuarios -> nginx "Envía las peticiones" "HTTPS"
+   api -> azureSql "Lee y guarda los datos del negocio" "SQL"
+   mobile -> api "Consume los endpoints" "HTTPS/JSON"
+   frontendPersonal -> api "Envía las peticiones" "HTTPS"
+   frontendUsuarios -> api "Envía las peticiones" "HTTPS"
    landing -> webServer "Solicita los recursos estáticos" "HTTPS"
    webServer -> frontendUsuarios "Entrega la aplicación web" "HTTPS"
    webServerEmpresa -> frontendPersonal "Entrega la aplicación web para el personal" "HTTPS"
@@ -63,18 +61,15 @@ workspace "Alivia - Despliegue" "Diagrama de despliegue del Sistema Alivia" {
      }
     }
 
-    deploymentNode "Oracle Cloud" "" "Cloud Provider" {
-     tags "Oracle"
-     deploymentNode "Oracle Cloud Infrastructure - Compute" "" "PaaS - Auto-scaling Compute" {
-      deploymentNode "API Instance" "" "Oracle OCI Compute" {
+    deploymentNode "Microsoft Azure" "" "Cloud Provider" {
+     tags "Azure"
+     deploymentNode "Azure App Service" "" "PaaS - Auto-scaling Compute" {
+      deploymentNode "API Instance" "" "Deployment Instance" {
        containerInstance ss.api
       }
-      deploymentNode "Nginx Instance" "" "Oracle OCI Compute" {
-       containerInstance ss.nginx
-      }
      }
-     deploymentNode "Oracle Autonomous Database" "" "Managed Relational Database" {
-      containerInstance ss.postgress
+     deploymentNode "Azure SQL Database" "" "PaaS - Managed Relational Database" {
+      containerInstance ss.azureSql
      }
     }
 
@@ -229,10 +224,10 @@ workspace "Alivia - Despliegue" "Diagrama de despliegue del Sistema Alivia" {
     border dashed
    }
 
-   element "Oracle" {
-    background #fee2e2
-    stroke #dc2626
-    color #7f1d1d
+   element "Azure" {
+    background #e0f2fe
+    stroke #0284c7
+    color #0c4a6e
     border dashed
    }
 
